@@ -24,8 +24,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/ehabashrafmu:latest
+            ghcr.io/ehabashrafmu:${{ github.sha }}
       - name: Update GitOps repository
         shell: bash
         env:
@@ -43,9 +43,9 @@ jobs:
           cd gitops
           
           if [[ "$OSTYPE" == "darwin"* ]]; then
-            sed -i '' "s|image: ghcr.io/${{ github.repository }}:.*|image: ghcr.io/${{ github.repository }}:${{ github.sha }}|g" deployment.yaml
+            sed -i '' "s|image: ghcr.io/ehabashrafmu:.*|image: ghcr.io/ehabashrafmu:${{ github.sha }}|g" deployment.yaml
           else
-            sed -i "s|image: ghcr.io/${{ github.repository }}:.*|image: ghcr.io/${{ github.repository }}:${{ github.sha }}|g" deployment.yaml
+            sed -i "s|image: ghcr.io/ehabashrafmu:.*|image: ghcr.io/ehabashrafmu:${{ github.sha }}|g" deployment.yaml
           fi
           
           # Commit changes
